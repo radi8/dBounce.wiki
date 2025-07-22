@@ -83,7 +83,7 @@ The `dBounce` library supports rotary encoders with detents by monitoring two ch
 ### Timing Diagram (detent-to-detent)
 
 ```
-CLK: ──────┐     ──────┐     ──────┐
+CLK: ──────┐     ┌─────┐     ┌─────┐
            └─────┘     └─────┘     └───── Falling edge (detect transition)
 
 DT:   ─────┐ ┌─────┐ ┌─────┐ ┌─────┐
