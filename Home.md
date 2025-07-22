@@ -84,10 +84,10 @@ The `dBounce` library supports rotary encoders with detents by monitoring two ch
 
 ```
 CLK: ──────┐     ──────┐     ──────┐
-          └─────┘     └─────┘     └───── Falling edge (detect transition)
+           └─────┘     └─────┘     └───── Falling edge (detect transition)
 
 DT:   ─────┐ ┌─────┐ ┌─────┐ ┌─────┐
-          └─┘     └─┘     └─┘     └─┘
+           └─┘     └─┘     └─┘     └─┘
 ```
 
 On each falling edge of `CLK`, the current state of `DT` is evaluated:
