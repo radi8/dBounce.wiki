@@ -1,4 +1,3 @@
-Welcome to the dBounce wiki!
 # Debounce Logic and Implementation
 
 ## Overview
@@ -63,6 +62,38 @@ Match → Pressed
 - `2`: Pressed (still bouncing)
 - `3`: Released (still bouncing)
 
+
+---
+
+## 🔄 Continuous Bounce Handling (What Sets It Apart)
+
+Many debounce strategies simply wait for a fixed delay after detecting a change. But if the signal **bounces again within that delay**, they either ignore it or restart the timer — possibly **missing or misclassifying** input events.
+
+`dBounce` handles this differently:
+
+- It **monitors every sampled transition** in a 16-bit history buffer.
+- A press or release is only recognized after a **pattern of stable readings** is confirmed.
+- **Intermediate bounces are recorded**, and if the signal doesn't settle, the state remains in **"debouncing"** mode.
+- This means **no valid state is returned** until the contact becomes reliably stable.
+
+### ➕ Benefit
+- Avoids false transitions
+- Handles extremely noisy or worn switches
+- No missed events due to overly optimistic timeouts
+
+### 🔁 Example
+
+Imagine a button is bouncing like this:
+
+```
+Time →    | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
+Readings → [unstable] → [stable 0 detected after enough 0s]
+```
+
+Your logic will:
+- Accumulate these bits in the history register
+- Not classify the press until the lower 5 bits match the defined **press pattern**
+- If further bouncing occurs, it resets and **waits again**
 ---
 
 ## Non-Blocking by Design
